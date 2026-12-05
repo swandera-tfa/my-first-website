@@ -819,7 +819,18 @@ var RESOURCES=[
   {id:'scorecard', title:'AI Readiness Scorecard', cat:'Readiness', aud:'leaders business', forTxt:'For school and business leaders.', format:'Scorecard', type:'Guide', color:'c-gold', icon:'gauge'},
   {id:'vibe-code', title:'Vibe Code Instructional Design Checklist', cat:'Design', aud:'designers', forTxt:'For course creators and instructional designers.', format:'Checklist', type:'Guide', color:'c-slate', icon:'code'},
   {id:'policy', title:'AI Policy Starter Template for Schools', cat:'Policy', aud:'leaders', forTxt:'For school leaders and admins.', format:'Template', type:'Guide', color:'c-teal', icon:'shield'},
-  {id:'prompts', title:'10 Prompts That Save Teachers Time', cat:'Productivity', aud:'teachers', forTxt:'For individual teachers.', format:'Prompt pack', type:'Guide', color:'c-clay', icon:'bolt'}
+  {id:'prompts', title:'10 Prompts That Save Teachers Time', cat:'Productivity', aud:'teachers', forTxt:'For individual teachers.', format:'Prompt pack', type:'Guide', color:'c-clay', icon:'bolt'},
+  {id:'cr-10-prompts', title:'10 Prompts That Save Educators Time', cat:'Productivity', aud:'teachers', forTxt:'For educators: all ten prompts in full, ready to copy and paste — plus an action plan and a rubric.', format:'PDF guide', type:'Guide', color:'c-clay', icon:'bolt', file:'resources/10-prompts-that-save-educators-time.pdf'},
+  {id:'cr-thinking-partners-edu', title:'AI Agents as Thinking Partners — for Education', cat:'Thinking partners', aud:'teachers leaders', forTxt:'For educators and school leaders: run AI sessions that sharpen thinking, not shortcut it.', format:'PDF guide', type:'Guide', color:'c-teal', icon:'teach', file:'resources/ai-agents-as-thinking-partners-for-education.pdf'},
+  {id:'cr-thinking-partners-biz', title:'AI Agents as Thinking Partners — for Business', cat:'Thinking partners', aud:'business', forTxt:'For business owners and teams: use AI as a thinking partner for strategy, proposals, and decisions.', format:'PDF guide', type:'Guide', color:'c-gold', icon:'link', file:'resources/ai-agents-as-thinking-partners-for-business.pdf'},
+  {id:'cr-execution-gap', title:'The AI Execution Gap', cat:'Execution', aud:'teachers leaders business', forTxt:'For schools and organizations: why AI tools stall after purchase — and the planner that closes the gap.', format:'PDF guide', type:'Guide', color:'c-slate', icon:'plan', file:'resources/the-ai-execution-gap.pdf'},
+  {id:'cr-execution-gap-biz', title:'The AI Execution Gap — for Business', cat:'Execution', aud:'business', forTxt:'For businesses: turn AI licences into changed workflows and measured results.', format:'PDF guide', type:'Guide', color:'c-slate', icon:'plan', file:'resources/the-ai-execution-gap-for-business.pdf'},
+  {id:'cr-ai-ready-school', title:'How AI-Ready Is Your School?', cat:'Readiness', aud:'leaders teachers', forTxt:'For school leaders: a 20-question readiness scorecard, an action plan, and a rubric.', format:'PDF guide', type:'Guide', color:'c-gold', icon:'gauge', file:'resources/how-ai-ready-is-your-school.pdf'},
+  {id:'cr-ai-ready-business', title:'How AI-Ready Is Your Business?', cat:'Readiness', aud:'business leaders', forTxt:'For business leaders: a 20-question readiness scorecard across strategy, data, people, and measurement.', format:'PDF guide', type:'Guide', color:'c-gold', icon:'gauge', file:'resources/how-ai-ready-is-your-business.pdf'},
+  {id:'cr-vibe-code', title:'Vibe Code Instructional Design', cat:'Design', aud:'designers teachers', forTxt:'For designers and educators: build interactive learning with AI — a worked worksheet, checklist, and rubric.', format:'PDF guide', type:'Guide', color:'c-slate', icon:'code', file:'resources/vibe-code-instructional-design.pdf'},
+  {id:'cr-vulnerable', title:'Who Is More Vulnerable to AI — STEM or Social Sciences Students?', cat:'AI & learning', aud:'teachers leaders', forTxt:'For educators: which learners AI puts most at risk, and the assignment checklist that protects them.', format:'PDF guide', type:'Guide', color:'c-teal', icon:'shield', file:'resources/who-is-more-vulnerable-to-ai.pdf'},
+  {id:'cr-teaching-thinking', title:'From Teaching Content to Teaching Thinking', cat:'Teaching thinking', aud:'teachers', forTxt:'For educators: reflection prompts and worked examples for shifting lessons from content to thinking.', format:'PDF guide', type:'Guide', color:'c-green', icon:'teach', file:'resources/from-teaching-content-to-teaching-thinking.pdf'},
+  {id:'cr-five-workflows', title:'Five Agent Workflows', cat:'Workflows', aud:'leaders business', forTxt:'For leaders and professionals: the five agent workflows behind a working AI practice — with a starter template.', format:'PDF guide', type:'Guide', color:'c-green', icon:'feed', file:'resources/five-agent-workflows.pdf'}
 ];
 var grid=document.getElementById('libGrid'), countEl=document.getElementById('libCount'),
     emptyEl=document.getElementById('libEmpty'), searchEl=document.getElementById('libSearch'),
@@ -836,8 +847,10 @@ function renderLib(){
     return '<article class="res">'
       +'<span class="appicon '+r.color+'">'+ICONS[r.icon]+'</span>'
       +'<div class="grow"><p class="cat">'+r.cat+'</p><h3>'+r.title+'</h3><p class="for">'+r.forTxt+'</p>'
-      +'<p class="meta"><span>'+r.format+'</span><span class="dot"></span><span>Delivered by email</span></p></div>'
-      +'<button class="btn btn-green get" type="button" data-get="'+r.id+'">Get</button></article>';
+      +'<p class="meta"><span>'+r.format+'</span><span class="dot"></span><span>'+(r.file?'Direct download':'Delivered by email')+'</span></p></div>'
+      +(r.file
+        ? '<a class="btn btn-green get" href="'+r.file+'" download>Download</a></article>'
+        : '<button class="btn btn-green get" type="button" data-get="'+r.id+'">Get</button></article>');
   }).join('');
   html+='<div class="add-tile" aria-hidden="true"><span class="plus">+</span><h3>The next guide lands here</h3>'
       +'<p>One more tile in the same grid — no new page, no new form, no redesign.</p></div>';
