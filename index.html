@@ -456,7 +456,7 @@
     <div class="wrap">
       <p class="kicker">Resource Library</p>
       <h2 class="sec-title">Every guide. One form.<br>Room to grow.</h2>
-      <p class="sec-sub">Guides for teachers, leaders, businesses, and designers — find yours in seconds. Every guide comes by email — one short form, and it's yours.</p>
+      <p class="sec-sub">Guides for teachers, leaders, businesses, and designers — find yours in seconds. Every guide is an instant download — one short form, and it's yours.</p>
 
       <div class="lib">
         <div class="lib-changes" aria-label="How the library is streamlined">
@@ -780,7 +780,7 @@
       <div class="field"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@school.edu"></div>
       <div class="hp" aria-hidden="true"><label for="fWebsite">Website</label><input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <p class="form-error" id="sheetError" role="alert"></p>
-      <button class="btn btn-green" type="submit" id="sheetSubmit">Email me this guide</button>
+      <button class="btn btn-green" type="submit" id="sheetSubmit">Download this guide</button>
       <p style="font-size:13px;color:var(--faint);text-align:center">One form for the whole library — your details are only used to send the guide you picked.</p>
     </form>
   </div>
@@ -838,6 +838,30 @@ var RESOURCES=[
   {id:'cr-teaching-thinking', title:'From Teaching Content to Teaching Thinking', cat:'Teaching thinking', aud:'teachers', forTxt:'For educators: reflection prompts and worked examples for shifting lessons from content to thinking.', format:'PDF guide', type:'Guide', color:'c-green', icon:'teach'},
   {id:'cr-five-workflows', title:'Five Agent Workflows', cat:'Workflows', aud:'leaders business', forTxt:'For leaders and professionals: the five agent workflows behind a working AI practice — with a starter template.', format:'PDF guide', type:'Guide', color:'c-green', icon:'feed'}
 ];
+var FILEMAP={
+  'starter-kit':'resources/ai-resilient-assessment-starter-kit.pdf',
+  'scorecard':'resources/ai-readiness-scorecard.pdf',
+  'vibe-code':'resources/vibe-code-instructional-design-checklist.pdf',
+  'policy':'resources/ai-policy-starter-template-for-schools.pdf',
+  'prompts':'resources/10-prompts-that-save-teachers-time.pdf',
+  'cr-10-prompts':'resources/10-prompts-that-save-educators-time.pdf',
+  'cr-thinking-partners-edu':'resources/ai-agents-as-thinking-partners-for-education.pdf',
+  'cr-thinking-partners-biz':'resources/ai-agents-as-thinking-partners-for-business.pdf',
+  'cr-execution-gap':'resources/the-ai-execution-gap.pdf',
+  'cr-execution-gap-biz':'resources/the-ai-execution-gap-for-business.pdf',
+  'cr-ai-ready-school':'resources/how-ai-ready-is-your-school.pdf',
+  'cr-ai-ready-business':'resources/how-ai-ready-is-your-business.pdf',
+  'cr-vibe-code':'resources/vibe-code-instructional-design.pdf',
+  'cr-vulnerable':'resources/who-is-more-vulnerable-to-ai.pdf',
+  'cr-teaching-thinking':'resources/from-teaching-content-to-teaching-thinking.pdf',
+  'cr-five-workflows':'resources/five-agent-workflows.pdf'
+};
+function downloadFile(url){
+  var a=document.createElement('a');
+  a.href=url; a.setAttribute('download','');
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); },400);
+}
 var grid=document.getElementById('libGrid'), countEl=document.getElementById('libCount'),
     emptyEl=document.getElementById('libEmpty'), searchEl=document.getElementById('libSearch'),
     activeFilter='all', listView=false;
@@ -853,10 +877,8 @@ function renderLib(){
     return '<article class="res">'
       +'<span class="appicon '+r.color+'">'+ICONS[r.icon]+'</span>'
       +'<div class="grow"><p class="cat">'+r.cat+'</p><h3>'+r.title+'</h3><p class="for">'+r.forTxt+'</p>'
-      +'<p class="meta"><span>'+r.format+'</span><span class="dot"></span><span>'+(r.file?'Direct download':'Delivered by email')+'</span></p></div>'
-      +(r.file
-        ? '<a class="btn btn-green get" href="'+r.file+'" download>Download</a></article>'
-        : '<button class="btn btn-green get" type="button" data-get="'+r.id+'">Get</button></article>');
+      +'<p class="meta"><span>'+r.format+'</span><span class="dot"></span><span>Instant download</span></p></div>'
+      +'<button class="btn btn-green get" type="button" data-get="'+r.id+'">Get</button></article>';
   }).join('');
   html+='<div class="add-tile" aria-hidden="true"><span class="plus">+</span><h3>The next guide lands here</h3>'
       +'<p>One more tile in the same grid — no new page, no new form, no redesign.</p></div>';
@@ -899,8 +921,8 @@ function openSheet(id){
   document.getElementById('sheetIcon').className='appicon '+currentRes.color;
   document.getElementById('sheetIcon').innerHTML=ICONS[currentRes.icon];
   document.getElementById('sheetTitle').textContent=currentRes.title;
-  document.getElementById('sheetFor').textContent=currentRes.forTxt+' · '+currentRes.format+' · Delivered by email';
-  document.getElementById('sheetSubmit').textContent='Email me the '+currentRes.format.toLowerCase();
+  document.getElementById('sheetFor').textContent=currentRes.forTxt+' · '+currentRes.format+' · Instant download';
+  document.getElementById('sheetSubmit').textContent='Download the '+currentRes.format.toLowerCase();
   var submitBtn=document.getElementById('sheetSubmit'); submitBtn.disabled=false;
   var errBox=document.getElementById('sheetError'); errBox.style.display='none'; errBox.textContent='';
   formWrap.style.display='block'; doneEl.style.display='none';
@@ -937,9 +959,11 @@ document.getElementById('getForm').addEventListener('submit',function(e){
   }).then(function(ok){
     sheetSending=false; btn.disabled=false; btn.textContent=label;
     if(ok){
+      var fileUrl=FILEMAP[currentRes.id];
+      if(fileUrl) downloadFile(fileUrl);
       formWrap.style.display='none'; doneEl.style.display='block';
       document.getElementById('doneText').textContent=
-        '“'+guideTitle+'” is on its way to '+emailVal+' — check your inbox.';
+        'Your download of “'+guideTitle+'” has started. Enjoy the guide!';
     } else {
       errBox.textContent='Something went wrong sending that — please check your connection and try again.';
       errBox.style.display='block';
